@@ -30,7 +30,7 @@ IntelliChat is a full-stack AI chat application for contextual conversations, re
 
 A screen recording of IntelliChat in action, demonstrating chat, real-time streaming, conversation management, and content-safety badges:
 
-<video controls width="100%" src="./images/web-recording-small.mp4" alt="IntelliChat demo recording"></video>
+[Watch demo recording](https://github.com/user-attachments/assets/3de140e8-3744-4db7-bbd3-950f7f5f9087)
 
 ---
 
