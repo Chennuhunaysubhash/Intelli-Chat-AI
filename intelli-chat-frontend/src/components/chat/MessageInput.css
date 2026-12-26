@@ -1,0 +1,238 @@
+.message-input-form {
+  width: 100%;
+  padding: 0 24px 16px;
+  box-sizing: border-box;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px 8px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.input-wrapper textarea {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  resize: none;
+  color: var(--text-h);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 20px;
+  max-height: 200px;
+  padding: 2px 0;
+}
+
+.input-wrapper textarea::placeholder {
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.input-wrapper textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.input-wrapper textarea.error {
+  color: var(--error);
+}
+
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.input-wrapper .stream-btn,
+.input-wrapper .send-btn,
+.input-wrapper .stop-btn,
+.input-wrapper .attach-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.input-wrapper .attach-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  opacity: 0.7;
+  padding: 0;
+}
+
+.input-wrapper .attach-btn:hover:not(:disabled) {
+  background: var(--accent-bg);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.input-wrapper .attach-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.input-wrapper .attach-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.input-wrapper .attach-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.input-wrapper .stream-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.input-wrapper .stream-btn:hover:not(:disabled) {
+  background: var(--accent-bg);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.input-wrapper .stream-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.input-wrapper .stream-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.input-wrapper .stream-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.input-wrapper .stream-btn.streaming {
+  background: var(--accent-bg);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.input-wrapper .stop-btn {
+  background: var(--error);
+  color: white;
+  border: none;
+  opacity: 1;
+}
+
+.input-wrapper .stop-btn:hover:not(:disabled) {
+  background: var(--error-hover);
+}
+
+.input-wrapper .stop-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.input-wrapper .stop-btn:focus-visible {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
+
+.input-wrapper .stop-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.input-wrapper .stop-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.input-wrapper .send-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  opacity: 1;
+}
+
+.input-wrapper .send-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.input-wrapper .send-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.input-wrapper .send-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.input-wrapper .send-btn:disabled {
+  background: var(--border);
+  color: var(--text-muted);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.input-error {
+  position: absolute;
+  bottom: -20px;
+  left: 8px;
+  font-size: 10px;
+  color: var(--error);
+}
+
+.input-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+  padding-right: 4px;
+}
+
+.char-count {
+  font-size: 10px;
+  color: var(--text);
+  opacity: 0.5;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.char-count[data-warning="true"] {
+  color: var(--warning);
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .message-input-form {
+    padding: 0 16px 12px;
+  }
+
+  .input-wrapper {
+    border-radius: 8px;
+    padding: 4px 6px;
+  }
+
+  .input-wrapper .stream-btn,
+  .input-wrapper .send-btn,
+  .input-wrapper .stop-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .input-wrapper textarea {
+    font-size: 16px;
+  }
+}

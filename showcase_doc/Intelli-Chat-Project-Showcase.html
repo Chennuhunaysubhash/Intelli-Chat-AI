@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelli-Chat | Project Showcase</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-pale: #eef2ff;
+      --accent: #22d3ee;
+      --line: #e2e8f0;
+      --surface: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.4;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    h1 { margin-bottom: 5mm; font-size: 28pt; line-height: 1.05; font-weight: 800; }
+    h2 { margin-bottom: 2mm; font-size: 17pt; font-weight: 700; }
+    h3 { margin-bottom: 1.2mm; font-size: 10.5pt; font-weight: 700; }
+    h4 { margin-bottom: 0.8mm; font-size: 9pt; font-weight: 600; color: var(--ink-soft); }
+    p { margin-bottom: 2.5mm; }
+    ul, ol { margin: 1mm 0 0; padding-left: 4.5mm; }
+    li { margin-bottom: 1mm; }
+    a { color: var(--primary-dark); text-decoration: none; }
+
+    .page {
+      position: relative;
+      width: 297mm;
+      height: 208mm;
+      padding: 10mm 12mm 9mm;
+      page-break-after: always;
+      background: #fff;
+    }
+
+    .page:last-child { page-break-after: auto; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 2mm;
+      margin-bottom: 2mm;
+      color: var(--primary-dark);
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 1.5pt;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot {
+      display: inline-block;
+      width: 2mm;
+      height: 2mm;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .rule {
+      height: 1px;
+      background: var(--line);
+      border: none;
+      margin: 3mm 0;
+    }
+
+    .accent { color: var(--primary-dark); }
+    .muted { color: var(--muted); }
+    .small { font-size: 8pt; }
+    .tiny { font-size: 7pt; }
+    .strong { font-weight: 700; }
+
+    /* ---------------- Cover ---------------- */
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5mm;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 3mm;
+      color: var(--ink);
+      font-size: 13pt;
+      font-weight: 800;
+      letter-spacing: 0.5pt;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 10mm;
+      height: 10mm;
+      place-items: center;
+      border-radius: 3mm;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 12pt;
+      font-weight: 800;
+      box-shadow: 0 1mm 3mm rgba(79, 70, 229, 0.35);
+    }
+
+    .cover-eyebrow {
+      margin-bottom: 1mm;
+      color: var(--primary-dark);
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 1.6pt;
+      text-transform: uppercase;
+    }
+
+    .cover-copy { max-width: 250mm; }
+    .cover-title { margin-bottom: 2mm; }
+    .cover-subtitle { color: var(--ink-soft); font-size: 11.5pt; margin-bottom: 3.5mm; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 1.8mm; margin: 3.5mm 0; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+      padding: 1.5mm 3mm;
+      border: 1px solid #c7d2fe;
+      border-radius: 100mm;
+      background: var(--primary-pale);
+      color: var(--primary-dark);
+      font-size: 7.5pt;
+      font-weight: 600;
+    }
+    .pill .dot { width: 2mm; height: 2mm; border-radius: 50%; background: var(--primary); }
+
+    .cover-image {
+      display: block;
+      width: 100%;
+      max-height: 82mm;
+      margin: 4mm auto 3mm;
+      border: 1px solid var(--line);
+      border-radius: 3mm;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+      box-shadow: 0 1mm 4mm rgba(15, 23, 42, 0.08);
+    }
+
+    .cover-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6mm;
+      margin-top: 3.5mm;
+      padding-top: 3.5mm;
+      border-top: 1px solid var(--line);
+    }
+
+    .cover-meta p { margin: 0 0 1mm; font-size: 8pt; }
+    .cover-meta .label { color: var(--muted); font-size: 6.8pt; text-transform: uppercase; letter-spacing: 0.8pt; }
+
+    /* ---------------- Layout helpers ---------------- */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+    .card {
+      padding: 4mm;
+      border: 1px solid var(--line);
+      border-radius: 3mm;
+      background: #fff;
+      break-inside: avoid;
+    }
+    .card.soft { background: var(--surface); }
+    .card h3 { color: var(--primary-dark); margin-bottom: 1.8mm; font-size: 9.5pt; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+    .stack-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
+    .stack-grid .card { min-height: 30mm; }
+    .stack-grid ul { font-size: 8pt; list-style: none; padding-left: 0; margin: 0; }
+    .stack-grid li { margin-bottom: 1.5mm; padding-left: 4mm; position: relative; }
+    .stack-grid li::before { content: ""; position: absolute; left: 0; top: 1mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--primary); }
+
+    .architecture {
+      display: block;
+      width: 100%;
+      height: 68mm;
+      margin: 2.5mm 0 3mm;
+      border: 1px solid var(--line);
+      border-radius: 3mm;
+      background: var(--surface);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.8pt;
+    }
+    .table th, .table td {
+      padding: 2mm 2mm;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .table th { background: var(--primary-pale); color: var(--primary-dark); font-weight: 700; }
+    .table tr:nth-child(even) td { background: var(--surface); }
+
+    .columns { columns: 2; column-gap: 7mm; }
+    .columns section { break-inside: avoid; margin-bottom: 3.5mm; }
+
+    .callout {
+      padding: 3mm 4mm;
+      border-left: 3mm solid var(--primary);
+      background: var(--primary-pale);
+      border-radius: 0 3mm 3mm 0;
+      break-inside: avoid;
+    }
+    .callout strong { color: var(--primary-dark); }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2.5mm;
+      margin: 3mm 0;
+    }
+    .flow-step {
+      position: relative;
+      padding: 3mm;
+      border: 1px solid var(--line);
+      border-radius: 2.5mm;
+      background: var(--surface);
+      break-inside: avoid;
+    }
+    .flow-step b {
+      display: block;
+      margin-bottom: 1.2mm;
+      color: var(--primary-dark);
+      font-size: 8.5pt;
+    }
+    .flow-step .small { font-size: 7pt; color: var(--ink-soft); }
+
+    .screenshot-title { margin-bottom: 1mm; font-size: 8.5pt; }
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm 5mm;
+      margin-top: 3.5mm;
+    }
+    figure.shot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 2.5mm;
+      border: 1px solid var(--line);
+      border-radius: 2.5mm;
+      background: var(--surface);
+      break-inside: avoid;
+    }
+    figure.shot img {
+      display: block;
+      width: 100%;
+      height: 52mm;
+      border-radius: 1.5mm;
+      object-fit: contain;
+      background: #fff;
+      box-shadow: 0 0.5mm 1.5mm rgba(15, 23, 42, 0.06);
+    }
+    figure.shot figcaption {
+      width: 100%;
+      margin-top: 1.8mm;
+      padding-top: 1.2mm;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 7.5pt;
+      text-align: center;
+    }
+    .screenshot-grid.three { grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+    .screenshot-grid.three figure.shot img { height: 36mm; }
+    .screenshot-grid.three figure.shot figcaption { font-size: 7pt; }
+
+    .closing-links { display: flex; flex-wrap: wrap; gap: 2mm 5mm; margin-top: 2mm; }
+    .closing-links a { font-size: 8pt; }
+
+    .footer {
+      position: absolute;
+      right: 12mm;
+      bottom: 4mm;
+      left: 12mm;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 1.5mm;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 6.8pt;
+    }
+    .page-number { color: var(--primary-dark); font-weight: 800; }
+
+    @media screen {
+      body { background: #f1f5f9; }
+      .page { margin: 7mm auto; box-shadow: 0 2mm 10mm rgba(15, 23, 42, 0.12); }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      html, body { width: 297mm; height: auto; background: #fff; }
+      .page { margin: 0; box-shadow: none; }
+      a { color: var(--primary-dark); }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================ PAGE 1: COVER ============================ -->
+  <section class="page">
+    <div class="cover-top">
+      <div class="brand"><span class="brand-mark">IC</span><span>Intelli-Chat</span></div>
+      <div class="cover-eyebrow">Full-Stack AI Project Showcase</div>
+    </div>
+
+    <div class="cover-copy">
+      <div class="cover-eyebrow">Conversational AI with content safety, tool calling, and streaming</div>
+      <h1 class="cover-title">Intelli-Chat<br><span style="font-size:16pt; font-weight:400; color:var(--ink-soft);">Stateful AI conversations with memory, safety, and real-time streaming.</span></h1>
+      <p class="cover-subtitle">A full-stack AI chat application built with Spring Boot 4.2, Spring AI 2.1, NVIDIA NIM, PostgreSQL, and React 19. It delivers contextual conversations, Server-Sent Event streaming, 14-category content moderation, callable AI tools, and a responsive React interface.</p>
+
+      <div class="pill-row">
+        <span class="pill"><span class="dot"></span>Java 21</span>
+        <span class="pill"><span class="dot"></span>Spring Boot 4.2</span>
+        <span class="pill"><span class="dot"></span>Spring AI 2.1</span>
+        <span class="pill"><span class="dot"></span>NVIDIA NIM</span>
+        <span class="pill"><span class="dot"></span>PostgreSQL</span>
+        <span class="pill"><span class="dot"></span>React 19</span>
+        <span class="pill"><span class="dot"></span>Vite 8</span>
+        <span class="pill"><span class="dot"></span>SSE Streaming</span>
+      </div>
+    </div>
+
+    <img class="cover-image" src="images/chat-1.png" alt="Intelli-Chat chat interface showing AI conversation in light theme">
+
+    <div class="cover-bottom">
+      <div class="cover-meta">
+        <p class="label">Project type</p>
+        <p class="strong">Full-Stack AI Chat Application</p>
+        <p class="label">Architecture</p>
+        <p class="strong">React 19 Frontend &bull; Spring Boot REST API &bull; PostgreSQL</p>
+        <p class="label">AI provider</p>
+        <p class="strong">NVIDIA NIM (Nemotron 3.5)</p>
+      </div>
+      <div class="cover-meta">
+        <p class="label">Source</p>
+        <p class="strong"><a href="#">GitHub Repository</a></p>
+        <p class="label">Backend</p>
+        <p class="strong">http://localhost:8080/api</p>
+        <p class="label">Frontend</p>
+        <p class="strong">http://localhost:5173</p>
+      </div>
+    </div>
+
+    <div class="footer"><span>Intelli-Chat | Project Showcase</span><span class="page-number">01</span></div>
+  </section>
+
+  <!-- ============================ PAGE 2: SYSTEM ARCHITECTURE ============================ -->
+  <section class="page">
+    <div class="eyebrow">01 / System design</div>
+    <h2>One application, clearly separated layers</h2>
+    <p class="muted">The React client communicates with a stateless Spring Boot REST API over HTTP and Server-Sent Events. Domain services encapsulate AI orchestration, safety moderation, and conversation persistence, while PostgreSQL stores conversations and messages.</p>
+
+    <svg class="architecture" viewBox="0 0 1100 270" role="img" aria-label="Architecture diagram from React frontend through Axios to Spring Boot services, PostgreSQL, and NVIDIA NIM">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#4f46e5"></path>
+        </marker>
+      </defs>
+
+      <rect x="28" y="46" width="210" height="154" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"></rect>
+      <text x="133" y="82" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">React 19 + Vite</text>
+      <text x="133" y="110" text-anchor="middle" font-size="13" fill="#475569">Components • Hooks • Context</text>
+      <text x="133" y="132" text-anchor="middle" font-size="13" fill="#475569">TanStack Query • Axios</text>
+      <text x="133" y="154" text-anchor="middle" font-size="13" fill="#475569">EventSource (SSE) • CSS</text>
+
+      <rect x="288" y="46" width="174" height="154" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="375" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">HTTP / SSE</text>
+      <text x="375" y="110" text-anchor="middle" font-size="13" fill="#475569">REST API (JSON)</text>
+      <text x="375" y="132" text-anchor="middle" font-size="13" fill="#475569">Server-Sent Events</text>
+      <text x="375" y="154" text-anchor="middle" font-size="13" fill="#475569">X-Request-ID header</text>
+
+      <rect x="512" y="28" width="290" height="174" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"></rect>
+      <text x="657" y="62" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">Spring Boot REST API</text>
+      <text x="657" y="94" text-anchor="middle" font-size="13" fill="#475569">Controllers • Services • DTOs</text>
+      <text x="657" y="116" text-anchor="middle" font-size="13" fill="#475569">Validation • Exception handling</text>
+      <text x="657" y="138" text-anchor="middle" font-size="13" fill="#475569">Content Safety • Guardrails</text>
+      <text x="657" y="160" text-anchor="middle" font-size="13" fill="#475569">Spring AI ChatClient</text>
+      <text x="657" y="182" text-anchor="middle" font-size="13" fill="#475569">LoggingFilter + MDC</text>
+
+      <rect x="862" y="38" width="214" height="74" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="969" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">NVIDIA NIM</text>
+      <text x="969" y="90" text-anchor="middle" font-size="12" fill="#475569">Nemotron 3.5 chat model</text>
+      <text x="969" y="104" text-anchor="middle" font-size="12" fill="#475569">OpenAI-compatible API</text>
+
+      <rect x="862" y="134" width="214" height="84" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="969" y="166" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">PostgreSQL</text>
+      <text x="969" y="188" text-anchor="middle" font-size="12" fill="#475569">conversations &bull; chat_messages</text>
+
+      <line x1="240" y1="123" x2="278" y2="123" stroke="#4f46e5" stroke-width="3" marker-end="url(#arrow)"></line>
+      <line x1="464" y1="123" x2="502" y2="123" stroke="#4f46e5" stroke-width="3" marker-end="url(#arrow)"></line>
+      <line x1="804" y1="90" x2="852" y2="75" stroke="#4f46e5" stroke-width="3" marker-end="url(#arrow)"></line>
+      <line x1="804" y1="176" x2="852" y2="176" stroke="#4f46e5" stroke-width="3" marker-end="url(#arrow)"></line>
+    </svg>
+
+    <div class="stack-grid">
+      <article class="card">
+        <h3>Frontend</h3>
+        <ul>
+          <li>React 19, Vite 8, React Router 7</li>
+          <li>TanStack Query 5, Axios, Zustand 5</li>
+          <li>React Hook Form + Zod validation</li>
+          <li>React Markdown, rehype-highlight, remark-gfm</li>
+          <li>Lucide React, date-fns, react-window</li>
+          <li>axe-core accessibility testing</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Backend</h3>
+        <ul>
+          <li>Java 21, Spring Boot 4.2.0</li>
+          <li>Spring WebMVC, Spring Data JPA</li>
+          <li>Spring Validation, Lombok</li>
+          <li>springdoc-openapi 2.7.0 (Swagger)</li>
+          <li>SLF4J/Logback with MDC request IDs</li>
+          <li>CORS for localhost:5173 / 5174</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>AI &amp; Data</h3>
+        <ul>
+          <li>Spring AI 2.1.0, NVIDIA NIM</li>
+          <li>Nemotron 3.5 Super VL 120B chat</li>
+          <li>nemotron-3.5-embed-1b embeddings</li>
+          <li>PostgreSQL 15+ (production)</li>
+          <li>H2 (test profile)</li>
+          <li>Calculator &amp; DateTime AI tools</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="footer"><span>Intelli-Chat | System Architecture</span><span class="page-number">02</span></div>
+  </section>
+
+  <!-- ============================ PAGE 3: BACKEND ENGINEERING ============================ -->
+  <section class="page">
+    <div class="eyebrow">02 / Backend engineering</div>
+    <h2>Domain-focused Spring Boot backend</h2>
+    <p class="muted">The backend follows a layered pattern: REST controllers accept and validate requests, services implement AI orchestration and business rules, repositories access PostgreSQL, and DTOs keep API contracts separate from stored entities.</p>
+
+    <div class="grid-2">
+      <article class="card soft">
+        <h3>Domain modules</h3>
+        <table class="table">
+          <tr><th style="width:30%">Area</th><th>Responsibilities</th></tr>
+          <tr><td>Chat</td><td>Non-streaming and SSE-streaming AI responses, conversation-context chat, input/output content moderation, message persistence</td></tr>
+          <tr><td>Conversations</td><td>Create, list (paginated + searchable), retrieve, rename, pin/unpin, delete, message history</td></tr>
+          <tr><td>Content Safety</td><td>14-category moderation for input and output, educational context allow-listing, semantic analysis fallback</td></tr>
+          <tr><td>Validation</td><td>Intent identification, entity extraction, tool schema validation, SQL-injection detection, guardrail interception</td></tr>
+          <tr><td>AI Tools</td><td>Calculator (add/subtract/multiply/divide, percentage, compound interest) and DateTime (current time, timezone conversion, UTC offset)</td></tr>
+          <tr><td>Observability</td><td>LoggingFilter with MDC request-ID correlation, centralized GlobalExceptionHandler, structured API responses</td></tr>
+        </table>
+      </article>
+      <div>
+        <article class="card">
+          <h3>Controller layer</h3>
+          <ul>
+            <li><strong>ChatController</strong> &mdash; <code>/api/chat</code>: basic chat, conversation chat, SSE streaming (GET/POST), stop stream</li>
+            <li><strong>ConversationController</strong> &mdash; <code>/api/conversations</code>: CRUD, search, pagination, pin/unpin, message history</li>
+            <li>All endpoints return standardized <code>ApiResponse&lt;T&gt;</code> envelopes</li>
+            <li>Swagger/OpenAPI documentation at <code>/swagger-ui.html</code> and <code>/v3/api-docs</code></li>
+          </ul>
+        </article>
+        <article class="card" style="margin-top:2.5mm">
+          <h3>Service layer</h3>
+          <ul>
+            <li><strong>ChatService</strong>: AI orchestration, safety checks, prompt building, stream tracking</li>
+            <li><strong>ConversationService</b>: CRUD, pagination, message management</li>
+            <li><strong>PromptContextBuilder</b>: Spring AI Prompt with history + system instructions</li>
+            <li><strong>RepeatedQuestionDetector</b>: duplicate-question context-aware responses</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:3.5mm">
+      <article class="card green">
+        <h3>Safety &amp; Guardrails</h3>
+        <ul class="small">
+          <li>ContentSafetyService: 14 categories</li>
+          <li>GuardrailService: prompt injection, sensitive data</li>
+          <li>ToolValidator: schema + injection checks</li>
+          <li>ValidationInterceptor: pipeline orchestrator</li>
+          <li>ContextAnalyzer: intent + entity extraction</li>
+          <li>SemanticAnalysisService: embedding + LLM classifier</li>
+        </ul>
+      </article>
+      <article class="card green">
+        <h3>AI Tools</h3>
+        <ul class="small">
+          <li><code>calculate</code>: basic arithmetic</li>
+          <li><code>calculate_percentage</code>: % of base / change</li>
+          <li><code>calculate_compound_interest</code></li>
+          <li><code>get_current_time</code>: IANA timezone</li>
+          <li><code>convert_timezone</code>: between zones</li>
+          <li><code>get_timezone_offset</code>: UTC offset</li>
+        </ul>
+      </article>
+      <article class="card green">
+        <h3>Configuration</h3>
+        <ul class="small">
+          <li><code>AiConfig</b>: ChatClient bean with default tools</li>
+          <li><code>PromptConfig</b>: system prompt, temperature, max-tokens</li>
+          <li><code>WebClientConfig</b>: NVIDIA NIM WebClient</li>
+          <li><code>OpenApiConfig</b>: Swagger tags + security</li>
+          <li><code>CorsConfig</b>: localhost CORS origins</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="callout small" style="margin-top:3.5mm"><strong>Engineering focus:</strong> user-scoped conversation operations, explicit request/response DTOs, reusable validation, separate safety/validation services, and SSE streaming with cancellation support.</div>
+    <div class="footer"><span>Intelli-Chat | Backend Engineering</span><span class="page-number">03</span></div>
+  </section>
+
+  <!-- ============================ PAGE 4: FRONTEND ENGINEERING ============================ -->
+  <section class="page">
+    <div class="eyebrow">03 / Frontend engineering</div>
+    <h2>React application connected to the API</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Application structure</h3>
+        <ul>
+          <li><strong>React Router 7</strong> maps the single chat route through a lazy-loaded Layout wrapper</li>
+          <li><strong>ConversationContext</strong> provides selected conversation ID, persisted in localStorage</li>
+          <li><strong>Feature API modules</strong> group Axios calls for chat and conversations</li>
+          <li><strong>Axios client</strong> adds <code>X-Request-ID</code>, tracks duration, normalizes error codes</li>
+          <li><strong>React hooks and local state</strong> manage page data, forms, filters, loading/error states</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Streaming chat flow</h3>
+        <ol>
+          <li>User types a message and clicks Send or Stream</li>
+          <li>Axios POST opens the chat endpoint; EventSource opens the SSE stream</li>
+          <li>Spring Boot streams <code>event: chunk</code> text, then <code>event: done</code> with <code>[DONE]</code></li>
+          <li>React renders progressively with animated typing indicator</li>
+          <li>User can click Stop to cancel the stream and notify the backend</li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step"><b>1. User action</b><span class="small">Type a message, click Send or Stream.</span></div>
+      <div class="flow-step"><b>2. API client</b><span class="small">Axios request or EventSource SSE connection.</span></div>
+      <div class="flow-step"><b>3. Controller</b><span class="small">ChatController validates and delegates to ChatService.</span></div>
+      <div class="flow-step"><b>4. AI service</b><span class="small">Safety &rarr; NVIDIA NIM &rarr; safety &rarr; persist.</span></div>
+      <div class="flow-step"><b>5. UI update</b><span class="small">Render response with badges, tools, or structured output.</span></div>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <h3>Navigation &amp; Layout</h3>
+        <p class="small">Responsive collapsible sidebar, mobile overlay, header with dark-mode toggle, new-chat button, and skip link for keyboard users.</p>
+      </article>
+      <article class="card">
+        <h3>Chat Components</h3>
+        <p class="small">MessageList, MessageBubble (Markdown + code highlighting), MessageInput (auto-resize, character count), WelcomeScreen (suggested prompts), LoadingIndicator.</p>
+      </article>
+      <article class="card">
+        <h3>UI &amp; Safety</h3>
+        <p class="small">ContentSafetyBadge (14 categories), ToolCallingIndicator (execution status), StructuredOutput (JSON renderer), ErrorBoundary, Toast notifications.</p>
+      </article>
+    </div>
+
+    <div class="grid-2" style="margin-top:3.5mm">
+      <article class="card">
+        <h3>State management</h3>
+        <ul class="small">
+          <li>TanStack Query 5: conversation list cache, 5-minute stale time, retry with backoff</li>
+          <li>Zustand 5: toast notification store</li>
+          <li>React Context: selected conversation ID</li>
+          <li>React Hook Form + Zod: message input and conversation title validation</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Responsive &amp; Accessible</h3>
+        <ul class="small">
+          <li>Dark mode via system preference + localStorage toggle</li>
+          <li>Desktop/tablet/mobile breakpoints (768px / 480px)</li>
+          <li>Keyboard shortcuts: Ctrl+N, Ctrl+K, Ctrl+Shift+N</li>
+          <li>ARIA labels, focus management, reduced-motion support</li>
+          <li>axe-core accessibility checks</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="footer"><span>Intelli-Chat | Frontend Engineering</span><span class="page-number">04</span></div>
+  </section>
+
+  <!-- ============================ PAGE 5: FEATURE COVERAGE ============================ -->
+  <section class="page">
+    <div class="eyebrow">04 / Feature coverage</div>
+    <h2>Built around AI conversation workflows</h2>
+    <table class="table">
+      <tr><th style="width:20%">Feature</th><th style="width:40%">User capability</th><th>Technical implementation</th></tr>
+      <tr><td><strong>Non-streaming chat</strong></td><td>Send a message and receive a complete AI response with safety metadata.</td><td><code>POST /api/chat</code>, ContentSafetyService, ApiResponse envelope.</td></tr>
+      <tr><td><strong>Conversation chat</strong></td><td>Chat within a persisted conversation with message history for context.</td><td><code>POST /api/chat/conversation/{id}</code>, PromptContextBuilder, JPA entities.</td></tr>
+      <tr><td><strong>SSE streaming</strong></td><td>Real-time token-by-token AI responses with stop/cancellation support.</td><td><code>Flux&lt;ServerSentEvent&lt;String&gt;&gt;</code>, EventSource, <code>/stop</code> endpoint.</td></tr>
+      <tr><td><strong>Conversation management</strong></td><td>Create, list, search, paginate, rename, pin/unpin, delete conversations.</td><td><code>/api/conversations</code>, Pageable, ILIKE search, pinned sorting.</td></tr>
+      <tr><td><strong>Message persistence</strong></td><td>User and assistant messages stored with role and timestamps.</td><td>ChatMessage entity, CascadeType.ALL, LEFT JOIN FETCH queries.</td></tr>
+      <tr><td><strong>Content safety</strong></td><td>14-category moderation of input and output with educational allow-listing.</td><td>ContentSafetyService, regex patterns, semantic analysis fallback.</td></tr>
+      <tr><td><strong>AI tool calling</strong></td><td>Model invokes calculator and date/time tools automatically.</td><td>Spring AI <code>@Tool</code>/<code>@ToolParam</code>, CalculatorTools, DateTimeTools.</td></tr>
+      <tr><td><strong>Repeated question detection</strong></td><td>Detects duplicate questions and provides context-aware instructions.</td><td>RepeatedQuestionDetector, normalized history comparison.</td></tr>
+      <tr><td><strong>Validation &amp; guardrails</strong></td><td>Intent detection, tool validation, SQL-injection blocking, high-impact confirmation.</td><td>ContextAnalyzer, ToolValidator, GuardrailService, ValidationInterceptor.</td></tr>
+      <tr><td><strong>Structured API responses</strong></td><td>Standardized success/error envelopes with request-ID metadata.</td><td><code>ApiResponse&lt;T&gt;</code>, GlobalExceptionHandler, MDC logging.</td></tr>
+      <tr><td><strong>Frontend chat UI</strong></td><td>Markdown rendering, code highlighting, safety badges, tool indicators, structured output.</td><td>React Markdown, rehype-highlight, ContentSafetyBadge, ToolCallingIndicator.</td></tr>
+    </table>
+
+    <div class="grid-2" style="margin-top:4mm">
+      <article class="card soft">
+        <h3>Content safety categories</h3>
+        <p class="small">SEXUAL_EXPLICIT, SEXUAL_NUDITY, GRAPHIC_VIOLENCE, CYBERATTACK_INSTRUCTIONS, MALWARE_PHISHING, CREDENTIAL_THEFT, CHILD_EXPLOITATION, HATE_SPEECH, HARASSMENT, SELF_HARM, ILLEGAL_ACTIVITIES, PROMPT_INJECTION, OTHER_HARMFUL, SAFE.</p>
+      </article>
+      <article class="card soft">
+        <h3>Keyboard shortcuts</h3>
+        <p class="small">Ctrl+N &mdash; new chat &bull; Ctrl+K &mdash; focus search &bull; Ctrl+Shift+N &mdash; new chat &bull; Ctrl+Enter &mdash; send message.</p>
+      </article>
+    </div>
+
+    <div class="footer"><span>Intelli-Chat | Feature Coverage</span><span class="page-number">05</span></div>
+  </section>
+
+  <!-- ============================ PAGE 6: GENERATIVE AI ARCHITECTURE ============================ -->
+  <section class="page">
+    <div class="eyebrow">05 / Generative AI architecture</div>
+    <h2>AI processing pipeline</h2>
+    <p class="muted">Intelli-Chat integrates NVIDIA-hosted models through Spring AI, with multi-layer safety, tool calling, and context-aware validation before and after model invocation.</p>
+
+    <svg class="architecture" viewBox="0 0 1100 290" role="img" aria-label="AI request processing flow from user input through safety, prompt building, NVIDIA NIM, tool calling, output safety, and persistence">
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#22d3ee"></path>
+        </marker>
+      </defs>
+
+      <rect x="28" y="36" width="210" height="94" rx="12" fill="#cffafe" stroke="#22d3ee" stroke-width="2"></rect>
+      <text x="133" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">User Input</text>
+      <text x="133" y="88" text-anchor="middle" font-size="11.5" fill="#475569">Frontend &rarr; Axios / SSE</text>
+      <text x="133" y="108" text-anchor="middle" font-size="11.5" fill="#475569">POST /api/chat...</text>
+
+      <rect x="288" y="36" width="170" height="94" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="373" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Input Safety</text>
+      <text x="373" y="90" text-anchor="middle" font-size="11.5" fill="#475569">ContentSafetyService</text>
+      <text x="373" y="108" text-anchor="middle" font-size="11.5" fill="#475569">14 categories + allow-list</text>
+
+      <rect x="508" y="18" width="260" height="130" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"></rect>
+      <text x="638" y="50" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Prompt &amp; Context</text>
+      <text x="638" y="72" text-anchor="middle" font-size="11.5" fill="#475569">PromptContextBuilder + history</text>
+      <text x="638" y="94" text-anchor="middle" font-size="11.5" fill="#475569">RepeatedQuestionDetector</text>
+      <text x="638" y="116" text-anchor="middle" font-size="11.5" fill="#475569">System + User / Assistant messages</text>
+
+      <rect x="818" y="46" width="214" height="74" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="925" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">NVIDIA NIM</text>
+      <text x="925" y="96" text-anchor="middle" font-size="11.5" fill="#475569">Nemotron 3.5 Super VL 120B</text>
+      <text x="925" y="112" text-anchor="middle" font-size="11.5" fill="#475569">Spring AI ChatClient</text>
+
+      <rect x="288" y="154" width="170" height="74" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="373" y="186" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Tool Calling</text>
+      <text x="373" y="204" text-anchor="middle" font-size="11.5" fill="#475569">Calculator &amp; DateTime tools</text>
+      <text x="373" y="220" text-anchor="middle" font-size="11.5" fill="#475569">Spring AI @Tool annotations</text>
+
+      <rect x="508" y="172" width="260" height="74" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+      <text x="638" y="204" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Output Safety</text>
+      <text x="638" y="222" text-anchor="middle" font-size="11.5" fill="#475569">moderateOutput + guardrails</text>
+      <text x="638" y="238" text-anchor="middle" font-size="11.5" fill="#475569">PII / length / blocked content</text>
+
+      <rect x="818" y="154" width="214" height="74" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"></rect>
+      <text x="925" y="186" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Persist &amp; Respond</text>
+      <text x="925" y="204" text-anchor="middle" font-size="11.5" fill="#475569">PostgreSQL + ApiResponse</text>
+      <text x="925" y="220" text-anchor="middle" font-size="11.5" fill="#475569">ChatResponse with metadata</text>
+
+      <line x1="240" y1="83" x2="278" y2="83" stroke="#22d3ee" stroke-width="3" marker-end="url(#arr)"></line>
+      <line x1="460" y1="83" x2="498" y2="83" stroke="#4f46e5" stroke-width="3" marker-end="url(#arr)"></line>
+      <line x1="770" y1="83" x2="808" y2="83" stroke="#4f46e5" stroke-width="3" marker-end="url(#arr)"></line>
+      <line x1="1032" y1="83" x2="288" y2="191" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arr)"></line>
+      <line x1="460" y1="191" x2="498" y2="191" stroke="#22d3ee" stroke-width="3" marker-end="url(#arr)"></line>
+      <line x1="640" y1="209" x2="808" y2="191" stroke="#4f46e5" stroke-width="3" marker-end="url(#arr)"></line>
+    </svg>
+
+    <div class="grid-3" style="margin-top:3.5mm">
+      <article class="card">
+        <h3>AI Provider</h3>
+        <ul class="small">
+          <li>Provider: NVIDIA NIM</li>
+          <li>Chat model: <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code></li>
+          <li>Embedding model: <code>nvidia/nemotron-3.5-embed-1b</code> (1024 dims)</li>
+          <li>Base URL: <code>https://integrate.api.nvidia.com/v1</code></li>
+          <li>Auth: <code>NVIDIA_MODEL_550B</code> env var</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Prompt Configuration</h3>
+        <ul class="small">
+          <li>System prompt configurable via <code>app.prompt.system</code></li>
+          <li>Temperature 0.3, max-tokens 2048</li>
+          <li>Max history messages: 10</li>
+          <li>PromptTemplate beans in PromptConfig</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Safety &amp; Analysis</h3>
+        <ul class="small">
+          <li>Educational context allow-listing</li>
+          <li>Embedding similarity classification</li>
+          <li>LLM classifier fallback (uncertain cases)</li>
+          <li>SemanticAnalysisService orchestrates both</li>
+          <li>Output PII and length checks</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="callout small" style="margin-top:3.5mm"><strong>Not implemented:</strong> Document Q&A / RAG, MCP, pgvector, and file upload exist only as planning documents and unused dependencies. No vector database or retrieval pipeline is present in the source code.</div>
+    <div class="footer"><span>Intelli-Chat | Generative AI Architecture</span><span class="page-number">06</span></div>
+  </section>
+
+  <!-- ============================ PAGE 7: END-TO-END FLOW ============================ -->
+  <section class="page">
+    <div class="eyebrow">06 / End-to-end application flow</div>
+    <h2>Complete request lifecycle</h2>
+    <p class="muted">Tracing a streaming chat message from user interaction through backend AI orchestration to frontend rendering.</p>
+
+    <div class="flow">
+      <div class="flow-step"><b>1. User interaction</b><span class="small">React frontend: user types message and clicks Stream.</span></div>
+      <div class="flow-step"><b>2. Frontend processing</b><span class="small">Axios client / EventSource opens SSE connection to backend.</span></div>
+      <div class="flow-step"><b>3. API communication</b><span class="small">GET <code>/api/chat/conversation/{id}/stream?message=...</code> with <code>X-Request-ID</code>.</span></div>
+      <div class="flow-step"><b>4. Backend controller</b><span class="small">ChatController validates request, delegates to ChatService.</span></div>
+      <div class="flow-step"><b>5. AI orchestration</b><span class="small">Safety &rarr; history &rarr; prompt &rarr; NVIDIA NIM &rarr; safety &rarr; persist.</span></div>
+    </div>
+
+    <div class="table" style="margin-top:4mm">
+      <tr><th style="width:18%">Stage</th><th style="width:42%">Component</th><th>Action</th></tr>
+      <tr><td>1</td><td>React frontend</td><td>Message input validated with Zod; EventSource connection opened for SSE streaming.</td></tr>
+      <tr><td>2</td><td>Axios API client</td><td>Adds <code>X-Request-ID</code> header, tracks request duration, normalizes error responses.</td></tr>
+      <tr><td>3</td><td>ChatController</td><td>Validates <code>ChatRequest</code>, maps conversation UUID, invokes <code>ChatService.chatWithConversationStream</code>.</td></tr>
+      <tr><td>4</td><td>ContentSafetyService</td><td>Moderates input against 14 categories; applies educational context allow-listing before LLM call.</td></tr>
+      <tr><td>5</td><td>PromptContextBuilder</td><td>Loads conversation history from PostgreSQL, builds Spring AI Prompt with system + history messages.</td></tr>
+      <tr><td>6</td><td>Spring AI ChatClient</td><td>Calls NVIDIA NIM Nemotron 3.5; handles automatic tool calling for calculator / date/time tools.</td></tr>
+      <tr><td>7</td><td>ContentSafetyService</td><td>Moderates streamed output; applies guardrails before persisting assistant message.</td></tr>
+      <tr><td>8</td><td>ConversationService</td><td>Persists user and assistant messages to PostgreSQL conversations and chat_messages tables.</td></tr>
+      <tr><td>9</td><td>Frontend</td><td>Renders chunks progressively; displays safety badges, tool indicators, or structured output on completion.</td></tr>
+    </table>
+
+    <div class="grid-2" style="margin-top:4mm">
+      <article class="card">
+        <h3>Error handling</h3>
+        <ul class="small">
+          <li>GlobalExceptionHandler (@ControllerAdvice) returns standardized ApiResponse errors</li>
+          <li>AiServiceException classified as UNAUTHORIZED, RATE_LIMITED, TIMEOUT, CONNECTION_ERROR, PROVIDER_ERROR</li>
+          <li>HTTP 400 validation errors, 404 not found, 502 AI service unavailable</li>
+          <li>Frontend normalizes errors and shows toast notifications</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Observability</h3>
+        <ul class="small">
+          <li>LoggingFilter with MDC request-ID correlation across all requests</li>
+          <li>Request/response duration logged in milliseconds</li>
+          <li>Swagger UI at /swagger-ui.html, OpenAPI JSON at /v3/api-docs</li>
+          <li>Spring Boot 4.2 with DEBUG logging for application packages</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="footer"><span>Intelli-Chat | End-to-End Flow</span><span class="page-number">07</span></div>
+  </section>
+
+  <!-- ============================ PAGE 8: SCREENSHOTS ============================ -->
+  <section class="page">
+    <div class="eyebrow">07 / Product screenshots</div>
+    <h2>Application interface</h2>
+    <p class="small muted">Actual application screens captured from the running Intelli-Chat frontend.</p>
+
+    <div class="screenshot-grid">
+      <figure class="shot">
+        <img src="images/chat-1.png" alt="Intelli-Chat chat interface light theme">
+        <figcaption>Chat interface &mdash; light theme</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/dark_theam.png" alt="Intelli-Chat dark theme">
+        <figcaption>Dark theme</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/Welocme.png" alt="Welcome screen with suggested prompts">
+        <figcaption>Welcome screen &mdash; suggested prompts</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/new_converstion.png" alt="New conversation creation">
+        <figcaption>New conversation</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/chat-2.png" alt="Streaming AI response">
+        <figcaption>Streaming response</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/mobile-menu.png" alt="Mobile sidebar menu">
+        <figcaption>Mobile sidebar</figcaption>
+      </figure>
+    </div>
+
+    <div class="screenshot-grid three" style="margin-top:5mm">
+      <figure class="shot">
+        <img src="images/mobile-chat.png" alt="Mobile chat view">
+        <figcaption>Mobile chat</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/mobile-light-theme.png" alt="Mobile light theme">
+        <figcaption>Mobile light theme</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/mobile_dark_theme.png" alt="Mobile dark theme">
+        <figcaption>Mobile dark theme</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/mobile-new-chat.png" alt="Mobile new chat button">
+        <figcaption>Mobile new chat</figcaption>
+      </figure>
+    </div>
+
+    <div class="footer"><span>Intelli-Chat | Screenshots</span><span class="page-number">08</span></div>
+  </section>
+
+  <!-- ============================ PAGE 9: TESTING & VERIFICATION ============================ -->
+  <section class="page">
+    <div class="eyebrow">08 / Testing &amp; verification</div>
+    <h2>Build, test, and run</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Backend</h3>
+        <p class="small">Run from the <code>intelli-chat</code> directory:</p>
+        <pre class="small">.\mvnw.cmd spring-boot:run
+.\mvnw.cmd test
+.\mvnw.cmd clean package</pre>
+        <p class="small">Backend requires Java 21, Maven, PostgreSQL, and a NVIDIA NIM API key (<code>NVIDIA_MODEL_550B</code>).</p>
+      </article>
+      <article class="card">
+        <h3>Frontend</h3>
+        <p class="small">Run from the <code>intelli-chat-frontend</code> directory:</p>
+        <pre class="small">npm install
+npm run dev
+npm run build
+npm run lint</pre>
+        <p class="small">Frontend requires Node.js 20.19+ or 22.12+. Set <code>VITE_API_BASE_URL</code> to the backend URL.</p>
+      </article>
+    </div>
+
+    <div class="grid-2" style="margin-top:4mm">
+      <article class="card soft">
+        <h3>Test results</h3>
+        <ul class="small">
+          <li><strong>Backend:</strong> 151 unit tests passing (JUnit 5, Mockito, MockMvc, Reactor Test, H2)</li>
+          <li><strong>Frontend:</strong> 32 tests passing (Vitest, Testing Library, jsdom)</li>
+          <li>ESLint clean</li>
+          <li>Production build successful</li>
+        </ul>
+      </article>
+      <article class="card soft">
+        <h3>Coverage areas</h3>
+        <ul class="small">
+          <li>ChatService, ConversationService, controllers, DTOs, entities</li>
+          <li>Content safety (43 tests including false-positive fixes)</li>
+          <li>Validation interceptor, tool validator, guardrails, context analyzer</li>
+          <li>Calculator and DateTime AI tools</li>
+          <li>Keyboard shortcuts, content safety hook, safety badge component</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="footer"><span>Intelli-Chat | Testing &amp; Verification</span><span class="page-number">09</span></div>
+  </section>
+
+  <!-- ============================ PAGE 10: TECHNOLOGY STACK & SKILLS ============================ -->
+  <section class="page">
+    <div class="eyebrow">09 / Technology stack &amp; skills</div>
+    <h2>Technologies and capabilities</h2>
+
+    <div class="stack-grid">
+      <article class="card">
+        <h3>Frontend</h3>
+        <ul class="small">
+          <li>React 19 &bull; Vite 8</li>
+          <li>React Router 7 &bull; TanStack Query 5</li>
+          <li>Axios &bull; Zustand 5</li>
+          <li>React Hook Form + Zod</li>
+          <li>React Markdown, rehype-highlight, remark-gfm</li>
+          <li>Lucide React, date-fns, react-window</li>
+          <li>axe-core &bull; Vitest &bull; ESLint</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Backend</h3>
+        <ul class="small">
+          <li>Java 21 &bull; Spring Boot 4.2.0</li>
+          <li>Spring WebMVC &bull; Spring Data JPA</li>
+          <li>Spring Validation &bull; Lombok</li>
+          <li>springdoc-openapi 2.7.0</li>
+          <li>PostgreSQL 15+ &bull; H2 (test)</li>
+          <li>SLF4J/Logback &bull; MDC</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Generative AI</h3>
+        <ul class="small">
+          <li>Spring AI 2.1.0 &bull; NVIDIA NIM</li>
+          <li>Nemotron 3.5 Super VL 120B</li>
+          <li>nemotron-3.5-embed-1b embeddings</li>
+          <li>Spring AI @Tool / @ToolParam</li>
+          <li>Calculator &amp; DateTime tools</li>
+          <li>14-category content safety</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="grid-3" style="margin-top:4mm">
+      <article class="card soft">
+        <h3>Frontend Development</h3>
+        <ul class="small">
+          <li>Component-based UI with React 19</li>
+          <li>State management: TanStack Query + Zustand</li>
+          <li>Responsive design with CSS custom properties</li>
+          <li>API integration with Axios interceptors</li>
+          <li>Async SSE programming with EventSource</li>
+          <li>Error handling: ErrorBoundary + toasts</li>
+        </ul>
+      </article>
+      <article class="card soft">
+        <h3>Backend Development</h3>
+        <ul class="small">
+          <li>Java 21 &bull; Spring Boot 4.2</li>
+          <li>REST API design with standardized envelopes</li>
+          <li>Business logic in service layer</li>
+          <li>Database integration: PostgreSQL + JPA</li>
+          <li>Exception handling via @ControllerAdvice</li>
+          <li>Testing: JUnit 5 + Mockito + MockMvc</li>
+        </ul>
+      </article>
+      <article class="card soft">
+        <h3>AI Engineering</h3>
+        <ul class="small">
+          <li>LLM integration via Spring AI</li>
+          <li>Prompt engineering and context management</li>
+          <li>Model configuration (temperature, tokens)</li>
+          <li>Tool calling with @Tool annotations</li>
+          <li>Content safety: 14-category moderation</li>
+          <li>Semantic analysis: embeddings + LLM classifier</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="callout small" style="margin-top:4mm"><strong>Limitations:</strong> No user authentication/authorization, no Document Q&A/RAG, no MCP, no pgvector, no file upload, no Docker/CI/CD. Database password appears in application.properties as a default; use environment variables in production.</div>
+
+    <div class="closing-links small" style="margin-top:3.5mm">
+      <strong>Explore:</strong>
+      <a href="https://github.com/Chennuhunaysubhash/Intelli-Chat">Source code</a>
+      &bull;
+      <a href="http://localhost:8080/swagger-ui.html">Swagger UI</a>
+      &bull;
+      <a href="http://localhost:5173">Frontend</a>
+    </div>
+
+    <div class="footer"><span>Intelli-Chat | Technology Stack &amp; Skills</span><span class="page-number">10</span></div>
+  </section>
+
+</body>
+</html>
